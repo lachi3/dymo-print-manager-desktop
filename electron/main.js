@@ -37,9 +37,13 @@ function log(...args) {
 
 function getTrayIconPath() {
   if (app.isPackaged) {
-    return path.join(process.resourcesPath, "icon.ico");
+    return process.platform === "darwin"
+      ? path.join(process.resourcesPath, "icon.icns")
+      : path.join(process.resourcesPath, "icon.ico");
   } else {
-    return path.join(__dirname, "..", "build", "icon.ico");
+    return process.platform === "darwin"
+      ? path.join(__dirname, "..", "build", "icon.icns")
+      : path.join(__dirname, "..", "build", "icon.ico");
   }
 }
 
@@ -364,6 +368,10 @@ async function createAndLoadMainWindow() {
 }
 
 function createTray() {
+  if (process.platform === "darwin") {
+    return;
+  }
+
   if (tray) {
     return;
   }
